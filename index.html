@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>MotoStyle Uruguay - Compra y Venta de Motos</title>
+    <!-- Fuente Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- RESET Y ESTILOS GENERALES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M60 15c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zm0 72c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zM30 39c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zm60 0c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zM15 63c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zm90 0c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zM45 87c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6zm30 0c-3.3 0-6 2.7-6 6v6c0 3.3 2.7 6 6 6s6-2.7 6-6v-6c0-3.3-2.7-6-6-6z'/%3E%3C/g%3E%3C/svg%3E");
+            background-color: #0b0b0b;
+            background-repeat: repeat;
+            background-size: 120px 120px;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 11, 11, 0.82);
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ---------- HEADER CON MENÚ HAMBURGUESA ---------- */
+        header {
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(230, 57, 70, 0.3);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span {
+            color: #e63946;
+        }
+
+        .logo .uruguay-flag {
+            font-size: 1rem;
+        }
+
+        /* Botón hamburguesa */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .menu-toggle:hover {
+            color: #e63946;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            font-weight: 600;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            transition: color 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: #e63946;
+            border-bottom-color: #e63946;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .btn-login:hover {
+            border-color: #e63946;
+            color: #e63946;
+        }
+
+        .btn-register {
+            background: #e63946;
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+            white-space: nowrap;
+        }
+
+        .btn-register:hover {
+            background: #c62836;
+            transform: scale(1.03);
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e63946;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            object-fit: cover;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .user-info .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .user-info .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info .username {
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .user-info .username:hover {
+            color: #e63946;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-logout:hover {
+            color: #e63946;
+            border-color: #e63946;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 span {
+            color: #e63946;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            padding: 0 10px;
+        }
+
+        /* BANNER DE UBICACIÓN - URUGUAY */
+        .location-banner {
+            background: rgba(230, 57, 70, 0.12);
+            border: 2px solid rgba(230, 57, 70, 0.25);
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .location-banner .flag-icon {
+            font-size: 1.6rem;
+        }
+
+        .location-banner .text {
+            text-align: left;
+        }
+
+        .location-banner .text .highlight {
+            color: #e63946;
+        }
+
+        .location-banner .text .small {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
+        /* ---------- FORMULARIO PUBLICAR ---------- */
+        .publish-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .publish-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .publish-section h2 span {
+            color: #e63946;
+        }
+
+        .publish-section .sub {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .location-notice {
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #2ecc71;
+            flex-wrap: wrap;
+        }
+
+        .location-notice i {
+            font-size: 1.1rem;
+        }
+
+        .location-notice strong {
+            color: #fff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+
+        .form-group label .required {
+            color: #e63946;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e63946;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: #e63946;
+            background: rgba(230, 57, 70, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: #e63946;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 180px;
+            margin-top: 12px;
+            border-radius: 12px;
+            display: none;
+            object-fit: cover;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: #e63946;
+            color: #fff;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            flex: 1;
+            min-width: 120px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-submit:hover {
+            background: #c62836;
+            transform: scale(1.02);
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            flex: 1;
+            min-width: 120px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-cancel:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ---------- GALERÍA ---------- */
+        .gallery-section {
+            margin: 30px 0;
+        }
+
+        .gallery-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .gallery-section h2 span {
+            color: #e63946;
+        }
+
+        .gallery-section .sub {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .moto-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .moto-card:active {
+            transform: scale(0.98);
+        }
+
+        .moto-card .sold-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #e63946;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .moto-card .location-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            color: #2ecc71;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            z-index: 10;
+            border: 1px solid rgba(46, 204, 113, 0.2);
+        }
+
+        .moto-card .location-badge i {
+            margin-right: 3px;
+        }
+
+        .moto-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #1a1a1a;
+        }
+
+        .moto-card .no-image {
+            width: 100%;
+            height: 200px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #444;
+        }
+
+        .moto-card .info {
+            padding: 15px 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .moto-card .info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .moto-card .info .specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin: 6px 0 10px;
+        }
+
+        .moto-card .info .specs span {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .moto-card .info .specs span i {
+            margin-right: 4px;
+            color: #e63946;
+        }
+
+        .moto-card .info .description {
+            opacity: 0.7;
+            font-size: 0.85rem;
+            margin: 6px 0 12px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .moto-card .info .owner {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+
+        .moto-card .info .owner i {
+            color: #e63946;
+            margin-right: 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .card-actions button,
+        .card-actions .btn-contact {
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 80px;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-actions button:active,
+        .card-actions .btn-contact:active {
+            transform: scale(0.95);
+        }
+
+        .btn-contact {
+            background: rgba(230, 57, 70, 0.15);
+            color: #e63946;
+            border: 1px solid rgba(230, 57, 70, 0.2) !important;
+        }
+
+        .btn-contact.contact-owner {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border-color: rgba(46, 204, 113, 0.2) !important;
+        }
+
+        .btn-delete {
+            background: rgba(230, 57, 70, 0.15);
+            color: #e63946;
+            border: 1px solid rgba(230, 57, 70, 0.2);
+        }
+
+        .btn-sold {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-sold.sold-active {
+            background: rgba(230, 57, 70, 0.15);
+            color: #e63946;
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+
+        /* ---------- PERFIL ---------- */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .profile-section h2 span {
+            color: #e63946;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e63946;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 3px solid rgba(230, 57, 70, 0.3);
+        }
+
+        .profile-avatar:active {
+            transform: scale(0.95);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar .avatar-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 6px;
+            font-size: 0.6rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-avatar:hover .avatar-overlay {
+            opacity: 1;
+        }
+
+        .profile-avatar input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .profile-info .profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .profile-info .profile-email {
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        .profile-info .profile-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .profile-info .profile-stats span {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .profile-info .profile-stats strong {
+            color: #e63946;
+            font-size: 1rem;
+        }
+
+        .profile-form .form-group {
+            margin-bottom: 14px;
+        }
+
+        .profile-form .form-group label {
+            font-size: 0.8rem;
+        }
+
+        .profile-form .form-actions {
+            margin-top: 6px;
+        }
+
+        .profile-form .btn-save {
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .profile-form .btn-save:active {
+            transform: scale(0.97);
+        }
+
+        /* ---------- MODALES ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 30px 24px;
+            max-width: 440px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .modal h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .modal h2 span {
+            color: #e63946;
+        }
+
+        .modal p.sub {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .modal .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .modal .form-group input:focus {
+            outline: none;
+            border-color: #e63946;
+        }
+
+        .modal .form-group input::placeholder {
+            color: #666;
+        }
+
+        .btn-submit-modal {
+            width: 100%;
+            padding: 14px;
+            background: #e63946;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-submit-modal:active {
+            transform: scale(0.97);
+        }
+
+        .btn-submit-modal:hover {
+            background: #c62836;
+        }
+
+        .modal .switch-auth {
+            text-align: center;
+            margin-top: 16px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .modal .switch-auth a {
+            color: #e63946;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .contact-modal .modal {
+            max-width: 480px;
+        }
+
+        .contact-info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .contact-info-box .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .contact-info-box .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-info-box .contact-item i {
+            width: 28px;
+            color: #e63946;
+            font-size: 1rem;
+        }
+
+        .contact-info-box .contact-item .label {
+            opacity: 0.6;
+            font-size: 0.7rem;
+        }
+
+        .contact-info-box .contact-item .value {
+            font-weight: 600;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #aaa;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            margin-left: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.95);
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 40px 16px;
+            opacity: 0.5;
+            grid-column: 1/-1;
+        }
+
+        .empty-gallery i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            color: #e63946;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: rgba(11, 11, 11, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px 0;
+            margin-top: 30px;
+            border-top: 2px solid rgba(230, 57, 70, 0.3);
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        footer h4 {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 6px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        footer ul li i {
+            margin-right: 8px;
+            color: #e63946;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-social a:active {
+            transform: scale(0.92);
+        }
+
+        .footer-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.15);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            color: #2ecc71;
+            flex-wrap: wrap;
+        }
+
+        .footer-location i {
+            font-size: 1rem;
+        }
+
+        .footer-location strong {
+            color: #fff;
+        }
+
+        footer .copy {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 16px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* ---------- OCULTAR SECCIONES ---------- */
+        .hidden-section {
+            display: none !important;
+        }
+
+        /* ---------- RESPONSIVE - TABLET Y ESCRITORIO ---------- */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .profile-header {
+                flex-direction: row;
+                text-align: left;
+                gap: 30px;
+            }
+
+            .profile-info .profile-stats {
+                justify-content: flex-start;
+            }
+
+            .publish-section {
+                padding: 40px;
+            }
+
+            .profile-section {
+                padding: 40px;
+            }
+
+            footer .container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                text-align: left;
+                justify-content: space-between;
+            }
+
+            footer .copy {
+                text-align: center;
+            }
+
+            .footer-location {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .location-banner {
+                font-size: 1.1rem;
+                padding: 15px 30px;
+            }
+        }
+
+        /* ---------- RESPONSIVE - CELULAR (menú hamburguesa) ---------- */
+        @media (max-width: 767px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                width: 100%;
+                display: none;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 12px 0 6px;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                margin-top: 10px;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 10px 12px;
+                border-radius: 8px;
+                transition: background 0.3s;
+                white-space: normal;
+                font-size: 1rem;
+            }
+
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-bottom-color: transparent;
+            }
+
+            nav ul li:last-child {
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                padding-top: 10px;
+                margin-top: 4px;
+            }
+
+            .auth-buttons {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .auth-buttons .btn-login,
+            .auth-buttons .btn-register {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+                flex: 1;
+                text-align: center;
+            }
+
+            .user-info {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .user-info .username {
+                font-size: 1rem;
+            }
+
+            .btn-logout {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 25px 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 18px;
+            }
+
+            .location-banner {
+                font-size: 0.85rem;
+                padding: 10px 14px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .location-banner .text {
+                text-align: center;
+            }
+
+            .publish-section {
+                padding: 20px 14px;
+                margin: 15px 0;
+            }
+
+            .publish-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 14px 14px;
+                font-size: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-cancel {
+                width: 100%;
+                padding: 16px;
+                font-size: 1.05rem;
+            }
+
+            .gallery-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-section {
+                padding: 20px 14px;
+            }
+
+            .profile-avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 2.2rem;
+            }
+
+            .modal {
+                padding: 24px 18px;
+            }
+
+            .modal h2 {
+                font-size: 1.4rem;
+            }
+
+            .btn-submit-modal {
+                padding: 16px;
+                font-size: 1rem;
+            }
+
+            .contact-info-box .contact-item {
+                flex-wrap: wrap;
+            }
+
+            .btn-copy {
+                margin-left: 38px;
+            }
+
+            .moto-card .info h3 {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .publish-section,
+            .profile-section {
+                padding: 16px 12px;
+            }
+
+            .card-actions button,
+            .card-actions .btn-contact {
+                font-size: 0.7rem;
+                padding: 8px 12px;
+                min-width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <!-- HEADER CON MENÚ HAMBURGUESA -->
+        <header>
+            <div class="container">
+                <div class="logo" onclick="showSection('home')">
+                    <span>Moto</span>Style <span class="uruguay-flag">🇺🇾</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a onclick="showSection('home'); closeMenu()">Inicio</a></li>
+                        <li><a onclick="showSection('gallery'); closeMenu()">Galería</a></li>
+                        <li><a onclick="showSection('publish'); closeMenu()">Publicar</a></li>
+                        <li><a onclick="showSection('profile'); closeMenu()" id="profileNavLink" style="display:none;">Perfil</a></li>
+                        <li>
+                            <div class="auth-buttons" id="authButtons">
+                                <button class="btn-login" onclick="openLogin(); closeMenu()">Iniciar Sesión</button>
+                                <button class="btn-register" onclick="openRegister(); closeMenu()">Registrarse</button>
+                            </div>
+                            <div class="user-info" id="userInfo">
+                                <div class="avatar" id="userAvatar" onclick="showSection('profile'); closeMenu()">
+                                    <span id="avatarText">U</span>
+                                </div>
+                                <span class="username" id="userName" onclick="showSection('profile'); closeMenu()">Usuario</span>
+                                <button class="btn-logout" onclick="logout(); closeMenu()">Cerrar sesión</button>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- HERO / HOME -->
+        <section class="hero" id="homeSection">
+            <div class="container">
+                <div class="location-banner">
+                    <span class="flag-icon">🇺🇾</span>
+                    <div class="text">
+                        <div><span class="highlight">Compra y Venta de Motos</span> exclusivo para <strong>Uruguay</strong></div>
+                        <div class="small">Solo publicaciones dentro del territorio uruguayo</div>
+                    </div>
+                </div>
+                <h1>Publica tu <span>moto</span></h1>
+                <p>Comparte tu pasión con la comunidad uruguaya. Sube fotos, especificaciones y detalles de tu moto.</p>
+            </div>
+        </section>
+
+        <!-- FORMULARIO PUBLICAR -->
+        <section class="container hidden-section" id="publishSection">
+            <div class="publish-section">
+                <h2><span>Publicar</span> tu moto</h2>
+                <p class="sub">Completa los datos y comparte tu moto con la comunidad de <strong>Uruguay</strong></p>
+
+                <div class="location-notice">
+                    <i class="fas fa-map-pin"></i>
+                    <div>
+                        <strong>🇺🇾 Solo para publicaciones en Uruguay</strong> — Esta plataforma es exclusiva para compra y venta de motos dentro del territorio uruguayo.
+                    </div>
+                </div>
+
+                <form id="motoForm" onsubmit="handleMotoSubmit(event)">
+                    <div class="form-group full-width">
+                        <label>Foto de la moto <span class="required">*</span></label>
+                        <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Haz clic para subir una foto</p>
+                            <input type="file" id="photoInput" accept="image/*" onchange="previewImage(event)" required />
+                        </div>
+                        <img id="preview" class="preview-image" alt="Vista previa" />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Modelo <span class="required">*</span></label>
+                            <input type="text" id="modelo" placeholder="Ej: Honda CB500" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Cilindrada (cc) <span class="required">*</span></label>
+                            <input type="number" id="cilindrada" placeholder="Ej: 500" required min="50" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Año <span class="required">*</span></label>
+                            <input type="number" id="anio" placeholder="Ej: 2022" required min="1900" max="2099" />
+                        </div>
+                        <div class="form-group">
+                            <label>Kilómetros <span class="required">*</span></label>
+                            <input type="number" id="km" placeholder="Ej: 15000" required min="0" />
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Nota / Descripción detallada <span class="required">*</span></label>
+                        <textarea id="nota" placeholder="Describe tu moto: estado, modificaciones, experiencia, etc." required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Teléfono de contacto <span class="required">*</span></label>
+                        <input type="tel" id="telefono" placeholder="Ej: +598 Desconocido" required />
+                        <small style="opacity:0.5;display:block;margin-top:4px;font-size:0.8rem;">📱 Número de Uruguay (preferentemente con código de área +598)</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Publicar en Uruguay
+                        </button>
+                        <button type="button" class="btn-cancel" onclick="cancelPublish()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section class="container gallery-section hidden-section" id="gallerySection">
+            <h2>Galería de <span>motos</span> <span style="font-size:1.3rem;">🇺🇾</span></h2>
+            <p class="sub">Descubre las motos que la comunidad uruguaya ha compartido</p>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <!-- PERFIL DE USUARIO -->
+        <section class="container hidden-section" id="profileSection">
+            <div class="profile-section">
+                <h2><span>Mi</span> Perfil <span style="font-size:1.3rem;">🇺🇾</span></h2>
+                <p class="sub">Gestiona tu información personal en <strong>MotoStyle Uruguay</strong></p>
+
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="profileAvatarText">U</span>
+                        <div class="avatar-overlay">
+                            <i class="fas fa-camera"></i> Cambiar
+                        </div>
+                        <input type="file" id="avatarInput" accept="image/*" onchange="changeProfileAvatar(event)" />
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileNameDisplay">Usuario</div>
+                        <div class="profile-email" id="profileEmailDisplay">correo@email.com</div>
+                        <div class="profile-stats">
+                            <span><strong id="profileMotoCount">0</strong> publicaciones</span>
+                            <span><strong id="profileSoldCount">0</strong> vendidas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="profile-form" id="profileForm" onsubmit="updateProfile(event)">
+                    <div class="form-group">
+                        <label>Nombre de usuario</label>
+                        <input type="text" id="profileNameInput" placeholder="Tu nombre" required />
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i> Guardar cambios
+                        </button>
+                    </div>
+                </form>
+
+                <div style="margin-top:25px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05);">
+                    <h4 style="margin-bottom:12px;color:#aaa;font-size:1rem;">Tus publicaciones en Uruguay 🇺🇾</h4>
+                    <div id="userMotosGrid" class="gallery-grid" style="grid-template-columns: 1fr; gap:16px;">
+                        <!-- Se llena con JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="container">
+                <div>
+                    <h4><span style="color:#e63946;">Moto</span>Style <span style="font-size:1.1rem;">🇺🇾</span></h4>
+                    <p style="max-width:260px; opacity:0.7; font-size:0.9rem; margin:0 auto;">Tu pasión por las motos comienza aquí. Compra y venta exclusiva para Uruguay.</p>
+                    <div class="footer-location" style="margin-top:10px;">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <strong>🇺🇾 Solo Uruguay</strong> — Plataforma exclusiva para compra y venta de motos en Uruguay.
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +598 Desconocido</li>
+                        <li><i class="fas fa-envelope"></i> info@motostyle.com.uy</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Montevideo, Uruguay</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Síguenos</h4>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="copy">
+                    &copy; 2026 MotoStyle Uruguay - Todos los derechos reservados.
+                    <br />
+                    <small style="opacity:0.5;">Compra y venta de motos exclusivo para Uruguay 🇺🇾</small>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL DE REGISTRO / LOGIN -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle"><span>Registrarse</span></h2>
+            <p class="sub" id="modalSub">Crea tu cuenta para publicar tu moto en Uruguay 🇺🇾</p>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div id="nameField" class="form-group">
+                    <label for="fullName">Nombre completo</label>
+                    <input type="text" id="fullName" placeholder="Ej: Juan Pérez" />
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="tu@email.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required minlength="6" />
+                </div>
+                <button type="submit" class="btn-submit-modal" id="submitBtn">Registrarse</button>
+            </form>
+
+            <div class="switch-auth">
+                <span id="switchText">¿Ya tienes cuenta?</span>
+                <a id="switchLink" onclick="toggleAuthMode()">Iniciar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONTACTO -->
+    <div class="modal-overlay contact-modal" id="contactModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            <h2><span>Contactar</span> al dueño</h2>
+            <p class="sub" id="contactOwnerName">Dueño de la moto (Uruguay 🇺🇾)</p>
+
+            <div class="contact-info-box" id="contactInfoBox">
+                <!-- Se llena con JavaScript -->
+            </div>
+
+            <button class="btn-submit-modal" onclick="closeContactModal()" style="margin-top:10px;">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 0. MENÚ HAMBURGUESA
+        // ============================================================
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('open');
+            const icon = document.querySelector('.menu-toggle i');
+            if (nav.classList.contains('open')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        }
+
+        function closeMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.remove('open');
+            const icon = document.querySelector('.menu-toggle i');
+            icon.className = 'fas fa-bars';
+        }
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.getElementById('menuToggle');
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // ============================================================
+        // 1. NAVEGACIÓN ENTRE SECCIONES
+        // ============================================================
+        function showSection(section) {
+            document.getElementById('homeSection').classList.add('hidden-section');
+            document.getElementById('publishSection').classList.add('hidden-section');
+            document.getElementById('gallerySection').classList.add('hidden-section');
+            document.getElementById('profileSection').classList.add('hidden-section');
+
+            if (section === 'home') {
+                document.getElementById('homeSection').classList.remove('hidden-section');
+            } else if (section === 'publish') {
+                document.getElementById('publishSection').classList.remove('hidden-section');
+            } else if (section === 'gallery') {
+                document.getElementById('gallerySection').classList.remove('hidden-section');
+                renderGallery();
+            } else if (section === 'profile') {
+                if (!currentUser) {
+                    alert('⚠️ Debes iniciar sesión para ver tu perfil.');
+                    openLogin();
+                    return;
+                }
+                document.getElementById('profileSection').classList.remove('hidden-section');
+                loadProfile();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 2. AUTENTICACIÓN
+        // ============================================================
+        let isLoginMode = false;
+        let currentUser = null;
+
+        const modal = document.getElementById('authModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSub = document.getElementById('modalSub');
+        const submitBtn = document.getElementById('submitBtn');
+        const switchText = document.getElementById('switchText');
+        const switchLink = document.getElementById('switchLink');
+        const nameField = document.getElementById('nameField');
+        const fullNameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const authForm = document.getElementById('authForm');
+
+        const authButtons = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const avatarText = document.getElementById('avatarText');
+        const profileNavLink = document.getElementById('profileNavLink');
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            authForm.reset();
+        }
+
+        function openRegister() {
+            isLoginMode = false;
+            modalTitle.innerHTML = '<span>Registrarse</span>';
+            modalSub.textContent = 'Crea tu cuenta para publicar tu moto en Uruguay 🇺🇾';
+            submitBtn.textContent = 'Registrarse';
+            switchText.textContent = '¿Ya tienes cuenta?';
+            switchLink.textContent = 'Iniciar Sesión';
+            nameField.style.display = 'block';
+            openModal();
+        }
+
+        function openLogin() {
+            isLoginMode = true;
+            modalTitle.innerHTML = '<span>Iniciar Sesión</span>';
+            modalSub.textContent = 'Accede a tu cuenta para publicar en Uruguay';
+            submitBtn.textContent = 'Iniciar Sesión';
+            switchText.textContent = '¿No tienes cuenta?';
+            switchLink.textContent = 'Registrarse';
+            nameField.style.display = 'none';
+            openModal();
+        }
+
+        function toggleAuthMode() {
+            if (isLoginMode) openRegister();
+            else openLogin();
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value.trim();
+
+            if (!email || !password) {
+                alert('Por favor, completa todos los campos requeridos.');
+                return;
+            }
+
+            if (!isLoginMode) {
+                const fullName = fullNameInput.value.trim();
+                if (!fullName) {
+                    alert('Por favor, ingresa tu nombre completo.');
+                    return;
+                }
+                const user = { 
+                    name: fullName, 
+                    email, 
+                    password,
+                    avatar: null
+                };
+                localStorage.setItem('user_' + email, JSON.stringify(user));
+                alert('✅ ¡Registro exitoso! Ahora inicia sesión.');
+                openLogin();
+            } else {
+                const stored = localStorage.getItem('user_' + email);
+                if (!stored) {
+                    alert('❌ No existe una cuenta con este correo.');
+                    return;
+                }
+                const user = JSON.parse(stored);
+                if (user.password !== password) {
+                    alert('❌ Contraseña incorrecta.');
+                    return;
+                }
+                currentUser = user;
+                loginUser(user);
+                closeModal();
+            }
+        }
+
+        function loginUser(user) {
+            authButtons.style.display = 'none';
+            userInfo.style.display = 'flex';
+            profileNavLink.style.display = 'block';
+            userName.textContent = user.name.split(' ')[0];
+            
+            if (user.avatar) {
+                avatarText.style.display = 'none';
+                userAvatar.innerHTML = `<img src="${user.avatar}" alt="Avatar" />`;
+            } else {
+                avatarText.style.display = 'flex';
+                avatarText.textContent = user.name.charAt(0).toUpperCase();
+                userAvatar.innerHTML = `<span id="avatarText">${user.name.charAt(0).toUpperCase()}</span>`;
+            }
+            
+            sessionStorage.setItem('currentUser', JSON.stringify(user));
+            renderGallery();
+            if (!document.getElementById('profileSection').classList.contains('hidden-section')) {
+                loadProfile();
+            }
+        }
+
+        function logout() {
+            if (!confirm('¿Estás seguro de que quieres cerrar sesión?')) return;
+            currentUser = null;
+            sessionStorage.removeItem('currentUser');
+            authButtons.style.display = 'flex';
+            userInfo.style.display = 'none';
+            profileNavLink.style.display = 'none';
+            renderGallery();
+            showSection('home');
+            alert('👋 Has cerrado sesión correctamente.');
+        }
+
+        // ============================================================
+        // 3. PERFIL DE USUARIO
+        // ============================================================
+        function loadProfile() {
+            if (!currentUser) return;
+
+            document.getElementById('profileNameDisplay').textContent = currentUser.name;
+            document.getElementById('profileEmailDisplay').textContent = currentUser.email;
+            document.getElementById('profileNameInput').value = currentUser.name;
+
+            const profileAvatar = document.getElementById('profileAvatar');
+            const profileAvatarText = document.getElementById('profileAvatarText');
+            if (currentUser.avatar) {
+                profileAvatarText.style.display = 'none';
+                profileAvatar.innerHTML = `
+                    <img src="${currentUser.avatar}" alt="Avatar" />
+                    <div class="avatar-overlay">
+                        <i class="fas fa-camera"></i> Cambiar
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" onchange="changeProfileAvatar(event)" />
+                `;
+            } else {
+                profileAvatarText.style.display = 'flex';
+                profileAvatarText.textContent = currentUser.name.charAt(0).toUpperCase();
+                profileAvatar.innerHTML = `
+                    <span id="profileAvatarText">${currentUser.name.charAt(0).toUpperCase()}</span>
+                    <div class="avatar-overlay">
+                        <i class="fas fa-camera"></i> Cambiar
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" onchange="changeProfileAvatar(event)" />
+                `;
+            }
+
+            const motos = JSON.parse(localStorage.getItem('motos') || '[]');
+            const userMotos = motos.filter(m => m.email && m.email.toLowerCase() === currentUser.email.toLowerCase());
+            const soldMotos = userMotos.filter(m => m.vendida === true);
+            
+            document.getElementById('profileMotoCount').textContent = userMotos.length;
+            document.getElementById('profileSoldCount').textContent = soldMotos.length;
+
+            renderUserMotos(userMotos);
+        }
+
+        function renderUserMotos(motos) {
+            const grid = document.getElementById('userMotosGrid');
+            
+            if (motos.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:20px;opacity:0.5;">
+                        <i class="fas fa-motorcycle" style="font-size:2rem;display:block;margin-bottom:8px;"></i>
+                        <p style="font-size:0.9rem;">No has publicado ninguna moto aún en Uruguay 🇺🇾</p>
+                        <button onclick="showSection('publish')" style="margin-top:10px;background:#e63946;border:none;padding:10px 20px;border-radius:20px;color:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:0.9rem;">
+                            <i class="fas fa-plus"></i> Publicar ahora
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = motos.map((moto, index) => `
+                <div class="moto-card" style="background:rgba(255,255,255,0.04);">
+                    ${moto.vendida ? `<div class="sold-badge"><i class="fas fa-check-circle"></i> VENDIDA</div>` : ''}
+                    <div class="location-badge"><i class="fas fa-map-pin"></i> Uruguay 🇺🇾</div>
+                    ${moto.imagen ? 
+                        `<img src="${moto.imagen}" alt="${moto.modelo}" style="${moto.vendida ? 'opacity:0.7;' : ''}" />` : 
+                        `<div class="no-image"><i class="fas fa-motorcycle"></i></div>`
+                    }
+                    <div class="info">
+                        <h3>${moto.modelo}</h3>
+                        <div class="specs">
+                            <span><i class="fas fa-tachometer-alt"></i> ${moto.cilindrada}</span>
+                            <span><i class="fas fa-calendar-alt"></i> ${moto.anio}</span>
+                            <span><i class="fas fa-road"></i> ${moto.km}</span>
+                        </div>
+                        <div class="description">${moto.nota}</div>
+                        <div class="owner">
+                            <i class="fas fa-user"></i> ${moto.usuario} • ${moto.fecha}
+                            ${moto.vendida ? ' • <span style="color:#e63946;font-weight:600;">VENDIDA</span>' : ''}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-sold ${moto.vendida ? 'sold-active' : ''}" onclick="toggleSoldFromProfile(${index})">
+                                <i class="fas fa-${moto.vendida ? 'undo' : 'check-circle'}"></i> 
+                                ${moto.vendida ? 'Disponible' : 'Vender'}
+                            </button>
+                            <button class="btn-delete" onclick="deleteMotoFromProfile(${index})">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSoldFromProfile(index) {
+            toggleSold(index);
+        }
+
+        function deleteMotoFromProfile(index) {
+            deleteMoto(index);
+        }
+
+        // ============================================================
+        // 4. CAMBIAR AVATAR
+        // ============================================================
+        function changeProfileAvatar(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const avatarData = e.target.result;
+                
+                currentUser.avatar = avatarData;
+                
+                const stored = localStorage.getItem('user_' + currentUser.email);
+                if (stored) {
+                    const userData = JSON.parse(stored);
+                    userData.avatar = avatarData;
+                    localStorage.setItem('user_' + currentUser.email, JSON.stringify(userData));
+                }
+                
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                loginUser(currentUser);
+                loadProfile();
+                
+                alert('✅ ¡Foto de perfil actualizada!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ============================================================
+        // 5. ACTUALIZAR PERFIL
+        // ============================================================
+        function updateProfile(e) {
+            e.preventDefault();
+            const newName = document.getElementById('profileNameInput').value.trim();
+            
+            if (!newName) {
+                alert('Por favor, ingresa un nombre válido.');
+                return;
+            }
+
+            currentUser.name = newName;
+            
+            const stored = localStorage.getItem('user_' + currentUser.email);
+            if (stored) {
+                const userData = JSON.parse(stored);
+                userData.name = newName;
+                localStorage.setItem('user_' + currentUser.email, JSON.stringify(userData));
+            }
+            
+            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+            loginUser(currentUser);
+            loadProfile();
+            
+            alert('✅ ¡Nombre actualizado correctamente!');
+        }
+
+        // ============================================================
+        // 6. SUBIR FOTO DE MOTO
+        // ============================================================
+        let selectedFile = null;
+        let imageDataUrl = null;
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            selectedFile = file;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imageDataUrl = e.target.result;
+                const preview = document.getElementById('preview');
+                preview.src = imageDataUrl;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ============================================================
+        // 7. PUBLICAR MOTO
+        // ============================================================
+        function handleMotoSubmit(e) {
+            e.preventDefault();
+
+            if (!currentUser) {
+                alert('⚠️ Debes iniciar sesión para publicar una moto.');
+                openLogin();
+                return;
+            }
+
+            if (!imageDataUrl) {
+                alert('⚠️ Por favor, sube una foto de tu moto.');
+                return;
+            }
+
+            const modelo = document.getElementById('modelo').value.trim();
+            const cilindrada = document.getElementById('cilindrada').value.trim();
+            const anio = document.getElementById('anio').value.trim();
+            const km = document.getElementById('km').value.trim();
+            const nota = document.getElementById('nota').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+
+            if (!modelo || !cilindrada || !anio || !km || !nota || !telefono) {
+                alert('⚠️ Por favor, completa todos los campos.');
+                return;
+            }
+
+            if (!telefono.includes('+598') && !telefono.startsWith('09')) {
+                if (!confirm('⚠️ El teléfono no parece ser de Uruguay (+598). ¿Estás seguro de que quieres publicar en MotoStyle Uruguay?')) {
+                    return;
+                }
+            }
+
+            const moto = {
+                id: Date.now(),
+                usuario: currentUser.name,
+                email: currentUser.email,
+                telefono: telefono,
+                modelo: modelo.toUpperCase(),
+                cilindrada: cilindrada + ' cc',
+                anio: anio,
+                km: km + ' km',
+                nota: nota,
+                imagen: imageDataUrl,
+                fecha: new Date().toLocaleDateString(),
+                vendida: false,
+                ubicacion: 'Uruguay'
+            };
+
+            let motos = JSON.parse(localStorage.getItem('motos') || '[]');
+            motos.unshift(moto);
+            localStorage.setItem('motos', JSON.stringify(motos));
+
+            alert('✅ ¡Moto publicada exitosamente en MotoStyle Uruguay!');
+            document.getElementById('motoForm').reset();
+            document.getElementById('preview').style.display = 'none';
+            imageDataUrl = null;
+            selectedFile = null;
+            
+            renderGallery();
+            if (!document.getElementById('profileSection').classList.contains('hidden-section')) {
+                loadProfile();
+            }
+            
+            showSection('gallery');
+        }
+
+        // ============================================================
+        // 8. CANCELAR
+        // ============================================================
+        function cancelPublish() {
+            if (confirm('¿Estás seguro de que quieres salir? Los datos no guardados se perderán.')) {
+                document.getElementById('motoForm').reset();
+                document.getElementById('preview').style.display = 'none';
+                imageDataUrl = null;
+                selectedFile = null;
+                alert('🗑️ Formulario limpiado.');
+                showSection('home');
+            }
+        }
+
+        // ============================================================
+        // 9. MARCAR COMO VENDIDA
+        // ============================================================
+        function toggleSold(index) {
+            let motos = JSON.parse(localStorage.getItem('motos') || '[]');
+            if (index < 0 || index >= motos.length) return;
+
+            const moto = motos[index];
+            if (!currentUser || moto.email.toLowerCase() !== currentUser.email.toLowerCase()) {
+                alert('⚠️ Solo el dueño puede marcar la moto como vendida.');
+                return;
+            }
+
+            moto.vendida = !moto.vendida;
+            localStorage.setItem('motos', JSON.stringify(motos));
+            renderGallery();
+            
+            if (!document.getElementById('profileSection').classList.contains('hidden-section')) {
+                loadProfile();
+            }
+
+            if (moto.vendida) {
+                alert('✅ ¡Moto marcada como VENDIDA!');
+            } else {
+                alert('🔄 Moto marcada como disponible nuevamente.');
+            }
+        }
+
+        // ============================================================
+        // 10. ELIMINAR MOTO
+        // ============================================================
+        function deleteMoto(index) {
+            let motos = JSON.parse(localStorage.getItem('motos') || '[]');
+            if (index < 0 || index >= motos.length) return;
+
+            const moto = motos[index];
+            const userEmail = currentUser ? currentUser.email.toLowerCase() : '';
+            const motoEmail = moto.email ? moto.email.toLowerCase() : '';
+
+            if (!currentUser || userEmail !== motoEmail) {
+                alert('⚠️ Solo el dueño puede eliminar esta publicación.');
+                return;
+            }
+
+            if (!confirm(`¿Estás seguro de que quieres eliminar la publicación de "${moto.modelo}"?`)) return;
+
+            motos.splice(index, 1);
+            localStorage.setItem('motos', JSON.stringify(motos));
+            renderGallery();
+            
+            if (!document.getElementById('profileSection').classList.contains('hidden-section')) {
+                loadProfile();
+            }
+            
+            alert('🗑️ Publicación eliminada correctamente.');
+        }
+
+        // ============================================================
+        // 11. CONTACTAR DUEÑO
+        // ============================================================
+        function openContactModal(moto) {
+            document.getElementById('contactOwnerName').textContent = `Dueño: ${moto.usuario} (Uruguay 🇺🇾)`;
+
+            const box = document.getElementById('contactInfoBox');
+            box.innerHTML = `
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <div class="label">Nombre</div>
+                        <div class="value">${moto.usuario}</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div class="label">Correo electrónico</div>
+                        <div class="value">${moto.email || 'No disponible'}</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyToClipboard('${moto.email || ''}')">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <div class="label">Teléfono (Uruguay)</div>
+                        <div class="value">${moto.telefono || 'No disponible'}</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyToClipboard('${moto.telefono || ''}')">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+                <div class="contact-item" style="border-bottom:none;padding-top:12px;margin-top:4px;border-top:1px solid rgba(255,255,255,0.05);">
+                    <i class="fas fa-motorcycle"></i>
+                    <div>
+                        <div class="label">Moto</div>
+                        <div class="value">${moto.modelo} (${moto.cilindrada}) - ${moto.anio}</div>
+                    </div>
+                </div>
+                <div class="contact-item" style="border-bottom:none;">
+                    <i class="fas fa-map-pin"></i>
+                    <div>
+                        <div class="label">Ubicación</div>
+                        <div class="value" style="color:#2ecc71;">🇺🇾 Uruguay</div>
+                    </div>
+                </div>
+                ${moto.vendida ? `
+                    <div style="background:rgba(230,57,70,0.15);padding:10px;border-radius:10px;margin-top:10px;text-align:center;color:#e63946;font-weight:600;font-size:0.9rem;">
+                        <i class="fas fa-check-circle"></i> ESTA MOTO YA ESTÁ VENDIDA
+                    </div>
+                ` : ''}
+            `;
+
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function copyToClipboard(text) {
+            if (!text || text === 'No disponible') {
+                alert('No hay información para copiar.');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ ¡Copiado al portapapeles!');
+            }).catch(() => {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                alert('✅ ¡Copiado al portapapeles!');
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeContactModal();
+                closeModal();
+            }
+        });
+
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        // ============================================================
+        // 12. RENDERIZAR GALERÍA
+        // ============================================================
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const motos = JSON.parse(localStorage.getItem('motos') || '[]');
+
+            if (motos.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-gallery">
+                        <i class="fas fa-motorcycle"></i>
+                        <p>No hay motos publicadas aún en Uruguay 🇺🇾. ¡Sé el primero en compartir la tuya!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const userEmail = currentUser ? currentUser.email.toLowerCase() : '';
+
+            grid.innerHTML = motos.map((moto, index) => {
+                const motoEmail = moto.email ? moto.email.toLowerCase() : '';
+                const isOwner = userEmail && userEmail === motoEmail;
+                const isSold = moto.vendida === true;
+
+                return `
+                <div class="moto-card">
+                    ${isSold ? `<div class="sold-badge"><i class="fas fa-check-circle"></i> VENDIDA</div>` : ''}
+                    <div class="location-badge"><i class="fas fa-map-pin"></i> Uruguay 🇺🇾</div>
+                    ${moto.imagen ? 
+                        `<img src="${moto.imagen}" alt="${moto.modelo}" style="${isSold ? 'opacity:0.7;' : ''}" />` : 
+                        `<div class="no-image"><i class="fas fa-motorcycle"></i></div>`
+                    }
+                    <div class="info">
+                        <h3 style="${isSold ? 'color:#e63946;' : ''}">${moto.modelo} ${isSold ? '🔴' : ''}</h3>
+                        <div class="specs">
+                            <span><i class="fas fa-tachometer-alt"></i> ${moto.cilindrada}</span>
+                            <span><i class="fas fa-calendar-alt"></i> ${moto.anio}</span>
+                            <span><i class="fas fa-road"></i> ${moto.km}</span>
+                        </div>
+                        <div class="description">${moto.nota}</div>
+                        <div class="owner">
+                            <i class="fas fa-user"></i> ${moto.usuario} • ${moto.fecha}
+                            ${isSold ? ' • <span style="color:#e63946;font-weight:600;">VENDIDA</span>' : ''}
+                            ${isOwner ? ' • <span style="color:#2ecc71;font-weight:600;">TU PUBLICACIÓN</span>' : ''}
+                        </div>
+                        <div class="card-actions">
+                            ${isOwner ? `
+                                <button class="btn-sold ${isSold ? 'sold-active' : ''}" onclick="toggleSold(${index})">
+                                    <i class="fas fa-${isSold ? 'undo' : 'check-circle'}"></i> 
+                                    ${isSold ? 'Disponible' : 'Vender'}
+                                </button>
+                                <button class="btn-delete" onclick="deleteMoto(${index})">
+                                    <i class="fas fa-trash"></i> Eliminar
+                                </button>
+                            ` : `
+                                <button class="btn-contact contact-owner" onclick='openContactModal(${JSON.stringify(moto).replace(/'/g, "&#39;")})' ${isSold ? 'style="opacity:0.5;cursor:not-allowed;" disabled' : ''}>
+                                    <i class="fas fa-phone"></i> ${isSold ? 'Vendida' : 'Contactar'}
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // ============================================================
+        // 13. INICIALIZAR
+        // ============================================================
+        window.onload = function() {
+            const saved = sessionStorage.getItem('currentUser');
+            if (saved) {
+                try {
+                    const user = JSON.parse(saved);
+                    if (user.email) {
+                        user.email = user.email.toLowerCase();
+                    }
+                    currentUser = user;
+                    loginUser(user);
+                } catch (e) {
+                    sessionStorage.removeItem('currentUser');
+                }
+            }
+            
+            showSection('gallery');
+        };
+    </script>
+</body>
+</html>
